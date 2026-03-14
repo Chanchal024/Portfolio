@@ -1,0 +1,8 @@
+
+/* About Section Styles - CLEANED UP for new design */
+.about-stage {
+  pointer-events: none;
+}
+.about-stage.active {
+  pointer-events: auto;
+}

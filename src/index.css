@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;600&family=Montserrat:wght@300;400;500;700;900&display=swap');
+
+@font-face {
+  font-family: "TextaBold";
+  src: url("/fonts/TextaBold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-syncopate: "Syncopate", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --color-agency-black: #050505;
+  --color-agency-white: #FFFFFF;
+  --color-agency-offwhite: #F2F2F2;
+  --color-agency-grey: #C4C4C4;
+}
+
+:root {
+  /* Ultra-Fluid Typography System (scales from 320px to 1920px) */
+  --text-hero: clamp(2.5rem, 8vw, 6.5rem);
+  --text-h2: clamp(2rem, 5vw, 4.5rem);
+  --text-h3: clamp(1.5rem, 3.5vw, 2.8rem);
+  --text-subheading: clamp(1rem, 1.8vw, 1.4rem);
+  --text-body: clamp(0.95rem, 1.1vw, 1.15rem);
+  --text-tiny: clamp(0.75rem, 0.8vw, 0.85rem);
+
+  /* Precise Fluid Spacing */
+  --section-py: clamp(4rem, 12vh, 10rem); 
+  --container-max-width: 1440px;
+  --fluid-px: clamp(1.25rem, 5vw, 6rem); 
+  --gap-fluid: clamp(1.5rem, 4vw, 3rem);
+}
+
+@layer base {
+  .fluid-container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--fluid-px);
+    padding-right: var(--fluid-px);
+  }
+
+  .section-spacing {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+
+  .hero-heading {
+    font-family: "TextaBold", sans-serif;
+    font-size: var(--text-hero);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 
+      0 0 20px rgba(255, 255, 255, 0.15), 
+      0 0 40px rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-subheading {
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 20px auto 0 auto;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+  }
+
+  .text-fluid-h2 { font-size: var(--text-h2); line-height: 1.1; }
+  .text-fluid-h3 { font-size: var(--text-h3); line-height: 1.2; }
+  .text-fluid-subheading { font-size: var(--text-subheading); line-height: 1.4; }
+  .text-fluid-body { font-size: var(--text-body); line-height: 1.6; }
+  .text-fluid-tiny { font-size: var(--text-tiny); line-height: 1.5; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+
+  body {
+    @apply bg-agency-black text-agency-white antialiased selection:bg-white selection:text-black overflow-x-hidden;
+    font-family: var(--font-space);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-syncopate {
+    font-family: var(--font-syncopate);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/[0.02] backdrop-blur-2xl border border-white/5;
+  }
+
+  .text-reveal {
+    @apply inline-block overflow-hidden;
+  }
+
+  .text-reveal-inner {
+    @apply inline-block;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Vibrating Hover Animation */
+@keyframes vibrate {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-1.5px, 1.5px);
+  }
+
+  40% {
+    transform: translate(-1.5px, -1.5px);
+  }
+
+  60% {
+    transform: translate(1.5px, 1.5px);
+  }
+
+  80% {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+h1:hover,
+h2:hover,
+h3:hover,
+h4:hover,
+h5:hover,
+h6:hover,
+p:hover,
+span:hover,
+a:hover,
+button:hover,
+li:hover {
+  display: inline-block;
+  animation: vibrate 0.15s linear infinite;
+  cursor: default;
+}
+
+/* Ensure these don't break layout */
+span,
+a,
+p,
+h1,
+h2,
+h3 {
+  transition: color 0.3s ease;
+}
+
+/* Disable vibration animation on small screens for better UX */
+@media (min-width: 1024px) {
+
+  h1:hover,
+  h2:hover,
+  h3:hover,
+  h4:hover,
+  h5:hover,
+  h6:hover,
+  p:hover,
+  span:hover,
+  a:hover,
+  button:hover,
+  li:hover {
+    display: inline-block;
+    animation: vibrate 0.15s linear infinite;
+    cursor: default;
+  }
+}
+
+/* Custom Cursor - Hide on mobile */
+@media (max-width: 1023px) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+}
+
+/* Smooth Scroll Base */
+html {
+  scroll-behavior: initial;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Creative Logo Styles */
+.creative-logo-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0.5rem;
+  padding-top: 1.2rem;
+  user-select: none;
+  cursor: pointer;
+  gap: 0.2rem;
+}
+
+.logo-the {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.7rem;
+  font-family: var(--font-space);
+  font-size: 0.5rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+}
+
+.logo-creative-group {
+  font-family: var(--font-syncopate);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  display: flex !important;
+  font-size: 1.8rem !important;
+  color: white;
+}
+
+.logo-office {
+  font-family: var(--font-space);
+  font-size: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  opacity: 0.3;
+  margin-left: -0.1rem;
+}
+
+@media (max-width: 768px) {
+  .logo-creative-group {
+    font-size: 1.4rem !important;
+  }
+  .logo-the {
+    font-size: 0.5rem;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
