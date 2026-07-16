@@ -31,6 +31,8 @@ const fragmentShader = `
 export default function CursorTrail() {
     const pointsRef = useRef()
     const count = 40
+    const vectorRef = useRef(new THREE.Vector3())
+    const currentMousePosRef = useRef(new THREE.Vector3())
 
     const particles = useMemo(() => {
         const temp = []
@@ -53,11 +55,11 @@ export default function CursorTrail() {
         const { mouse, camera } = state
 
         // Convert mouse NDC to world space on a plane
-        const vector = new THREE.Vector3(mouse.x, mouse.y, 0.5)
+        const vector = vectorRef.current.set(mouse.x, mouse.y, 0.5)
         vector.unproject(camera)
         const dir = vector.sub(camera.position).normalize()
         const distance = -camera.position.z / dir.z
-        const currentMousePos = camera.position.clone().add(dir.multiplyScalar(distance))
+        const currentMousePos = currentMousePosRef.current.copy(camera.position).add(dir.multiplyScalar(distance))
 
         // Particles follow the chain
         particles[0].pos.lerp(currentMousePos, 0.3)

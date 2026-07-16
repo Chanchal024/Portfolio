@@ -87,7 +87,7 @@ export default function Services({ isMobile, isTablet }) {
             >
               {/* Premium Glass Card */}
               <div
-                className="relative group p-6 sm:p-9 rounded-[18px] bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.12)] shadow-[0_20px_60px_rgba(0,0,0,0.6)] hover:-translate-y-[10px] hover:border-[rgba(255,255,255,0.3)] hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-[350ms] ease-out h-full flex flex-col justify-start"
+                className="relative group p-6 sm:p-9 rounded-[18px] bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.12)] shadow-[0_20px_60px_rgba(0,0,0,0.6)] premium-card-hover h-full flex flex-col justify-start"
                 style={{ backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
               >
                 {/* Service Tag Number */}

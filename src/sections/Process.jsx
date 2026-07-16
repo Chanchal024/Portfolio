@@ -91,22 +91,23 @@ export default function Process({ isMobile, isTablet }) {
           border-radius: 18px;
           padding: clamp(1.5rem, 5vw, 2.25rem);
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-          transition: transform 0.35s ease, box-shadow 0.35s ease;
+          transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
           width: 100%;
           position: relative;
           z-index: 10;
           animation: subtleFloat 6s ease-in-out infinite;
-          will-change: transform, opacity;
+          will-change: transform, opacity, box-shadow;
         }
 
         @keyframes subtleFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-4px); }
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -4px, 0); }
         }
 
         .process-card:hover {
-          transform: translateY(-10px) scale(1.02) !important;
-          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+          transform: translate3d(0, -10px, 0) scale(1.01) !important;
+          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 255, 255, 0.02);
+          border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
         .timeline-node {

@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;600&family=Montserrat:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
 
 @font-face {
   font-family: "TextaBold";
@@ -7,7 +8,6 @@
   font-style: normal;
 }
 
-@import "tailwindcss";
 
 @theme {
   --font-syncopate: "Syncopate", sans-serif;
@@ -304,3 +304,57 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #444;
 }
+
+/* ═══ Premium Micro-Interactions & GPU Optimization ═══ */
+
+/* Smooth hardware-accelerated transitions for interactive elements */
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Premium Card Hover Effect */
+.premium-card-hover {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.premium-card-hover:hover {
+  transform: translate3d(0, -6px, 0) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 50px rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Premium Link Underline Animation */
+.premium-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.premium-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Optimize rendering cost of heavy offscreen components */
+#about, #services, #process, #why-choose-us, #uvp-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1000px;
+}

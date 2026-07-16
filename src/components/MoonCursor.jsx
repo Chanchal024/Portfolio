@@ -18,6 +18,7 @@ export default function MoonCursor() {
     const target = useRef(new THREE.Vector3())       // world-space target, reused per frame
     const raycaster = useRef(new THREE.Raycaster())
     const plane = useRef(new THREE.Plane(new THREE.Vector3(0, 0, 1), -12)) // z=12 plane
+    const hitRef = useRef(new THREE.Vector3())
 
     const { camera, size } = useThree()
 
@@ -39,7 +40,7 @@ export default function MoonCursor() {
         raycaster.current.setFromCamera(mouse.current, camera)
 
         // Find intersection with the z=12 plane
-        const hit = new THREE.Vector3()
+        const hit = hitRef.current
         raycaster.current.ray.intersectPlane(plane.current, hit)
 
         if (hit) {

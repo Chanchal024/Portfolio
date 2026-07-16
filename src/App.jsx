@@ -1,5 +1,4 @@
-import { Canvas } from '@react-three/fiber'
-import { Suspense, useState, useEffect } from 'react'
+import { Suspense, useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Loader } from '@react-three/drei'
 import gsap from 'gsap'
@@ -15,6 +14,7 @@ import SmoothScroll from './components/SmoothScroll'
 import CustomCursor from './components/CustomCursor'
 import SpaceDust from './components/SpaceDust'
 import StellarTrail from './components/StellarTrail'
+import OptimizedCanvas from './components/OptimizedCanvas'
 
 
 /* ── Section imports ─────────────────────────────────────── */
@@ -29,7 +29,11 @@ import Contact from './sections/Contact'
 const scrollTo = (id) => {
   const el = document.getElementById(id)
   if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (window.lenis) {
+    window.lenis.scrollTo(el, { duration: 1.5 })
+  } else {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 }
 
 /* ─── Hamburger icon ─────────────────────────────────────── */
@@ -49,6 +53,9 @@ export default function App() {
   const [isMobile, setIsMobile] = useState(false)
   const [isTablet, setIsTablet] = useState(false)
   const [headerScrolled, setHeaderScrolled] = useState(false)
+  const [headerVisible, setHeaderVisible] = useState(true)
+  const [isPastHero, setIsPastHero] = useState(false)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
     const check = () => {
@@ -61,18 +68,22 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => setHeaderScrolled(window.scrollY > 100)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const handleScroll = () => {
+      const currentScroll = window.scrollY
 
-  const [scrollProgress, setScrollProgress] = useState(0)
-  useEffect(() => {
-    const updateScroll = () => {
-      setScrollProgress(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight))
+      setIsPastHero(currentScroll > window.innerHeight * 0.1)
+      setHeaderScrolled(currentScroll > 100)
+
+      if (currentScroll > lastScrollY.current && currentScroll > 200) {
+        setHeaderVisible(false)
+      } else {
+        setHeaderVisible(true)
+      }
+      lastScrollY.current = currentScroll
     }
-    window.addEventListener('scroll', updateScroll)
-    return () => window.removeEventListener('scroll', updateScroll)
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   /* GSAP Scroll Animations with MatchMedia for Responsive behavior */
@@ -195,43 +206,45 @@ export default function App() {
 
       {/* ═══ Three.js Hero Background ════ */}
       <div className="hero-bg fixed inset-0 z-0 pointer-events-none">
-        <Canvas
+        <OptimizedCanvas
           camera={{ position: [0, 5, 25], fov: 45 }}
           dpr={[1, isMobile ? 1 : 1.5]}
           gl={{ antialias: !isMobile, alpha: true }}
+          forcePause={isPastHero}
         >
           <Suspense fallback={null}>
             <GalaxyScene isMobile={isMobile} isTablet={isTablet} />
             {!isMobile && <MoonCursor />}
           </Suspense>
-        </Canvas>
+        </OptimizedCanvas>
       </div>
 
       {/* ═══ Global Space Dust Background (Post-Hero) ════ */}
       <div
         className="space-dust-bg fixed inset-0 z-[-1] pointer-events-none transition-opacity duration-1000"
-        style={{ opacity: scrollProgress > 0.1 ? 1 : 0 }}
+        style={{ opacity: isPastHero ? 1 : 0 }}
       >
-        <Canvas
+        <OptimizedCanvas
           camera={{ position: [0, 0, 20], fov: 45 }}
           dpr={[1, isMobile ? 1 : 1.2]}
           gl={{ antialias: false, alpha: true }}
+          forcePause={!isPastHero}
         >
           <Suspense fallback={null}>
             <SpaceDust isMobile={isMobile} isTablet={isTablet} />
           </Suspense>
-        </Canvas>
+        </OptimizedCanvas>
       </div>
 
       {/* ═══ Star Trail (Post-Hero) ════ */}
-      <StellarTrail active={scrollProgress > 0.1} isMobile={isMobile} isTablet={isTablet} />
+      <StellarTrail active={isPastHero} isMobile={isMobile} isTablet={isTablet} />
 
       {/* ═══ Header ═══════ */}
       <header
-        className={`site-header fixed top-0 w-full z-[100] transition-all duration-500 ${headerScrolled
+        className={`site-header fixed top-0 w-full z-[100] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${headerScrolled
           ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-4'
           : 'py-6 lg:py-10'
-          }`}
+          } ${headerVisible || menuOpen ? 'translate-y-0' : '-translate-y-full'}`}
         role="banner"
       >
         <div className="fluid-container flex justify-between items-center h-16 md:h-20 lg:h-24">
@@ -244,7 +257,7 @@ export default function App() {
               <button
                 key={id}
                 onClick={() => handleNavClick(id)}
-                className="text-[10px] md:text-xs font-bold tracking-[0.3em] text-white/40 hover:text-white transition-colors uppercase py-4"
+                className="text-[10px] md:text-xs font-bold tracking-[0.3em] text-white/40 hover:text-white transition-colors uppercase py-4 premium-underline"
               >
                 {label}
               </button>

@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Suspense } from 'react'
-import { Canvas } from '@react-three/fiber'
+import OptimizedCanvas from '../components/OptimizedCanvas'
 import { MagneticButton } from '../components/MagneticButton'
 import ConstellationBackground from '../components/ConstellationBackground'
 import FooterSky from '../components/FooterSky'
@@ -265,12 +265,12 @@ function Footer({ isMobile, isTablet }) {
 
       {/* Three.js Particle Sky for Footer (Preserved) */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
-        <Canvas 
+        <OptimizedCanvas 
           camera={{ position: [0, 0, 10] }}
           dpr={[1, isMobile ? 1 : 1.2]}
         >
           <FooterSky isMobile={isMobile} />
-        </Canvas>
+        </OptimizedCanvas>
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between">

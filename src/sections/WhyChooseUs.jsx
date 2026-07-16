@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ShieldCheck, Heart, Zap, Globe, Target, BarChart3 } from 'lucide-react'
-import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
+import OptimizedCanvas from '../components/OptimizedCanvas'
 import BurstIcon from '../components/BurstIcon'
 import BackgroundParticles from '../components/BackgroundParticles'
 
@@ -21,11 +21,11 @@ export default function WhyChooseUs({ isMobile }) {
             className="relative min-h-screen py-16 px-6 md:py-24 md:px-12 lg:py-32 lg:px-24 bg-agency-black overflow-hidden"
         >
             <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-                <Canvas camera={{ position: [0, 0, 30] }}>
+                <OptimizedCanvas camera={{ position: [0, 0, 30] }}>
                     <Suspense fallback={null}>
                         <BackgroundParticles count={isMobile ? 300 : 800} />
                     </Suspense>
-                </Canvas>
+                </OptimizedCanvas>
             </div>
 
             <div className="max-w-7xl mx-auto flex flex-col gap-12 md:gap-24 relative z-10">

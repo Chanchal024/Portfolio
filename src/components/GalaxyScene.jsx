@@ -9,8 +9,8 @@ import { Stars, Sparkles } from '@react-three/drei'
 export default function GalaxyScene({ isMobile }) {
     const groupRef = useRef()
     const orbitGroupRef = useRef()
-    const cameraTarget = new THREE.Vector3(0, 0, 0)
-    const vec = new THREE.Vector3()
+    const cameraTargetRef = useRef(new THREE.Vector3(0, 0, 0))
+    const vecRef = useRef(new THREE.Vector3())
 
     useFrame((state) => {
         const t = state.clock.elapsedTime
@@ -23,6 +23,9 @@ export default function GalaxyScene({ isMobile }) {
 
         const mouseX = state.mouse.x * 2
         const mouseY = -state.mouse.y * 1.5
+
+        const cameraTarget = cameraTargetRef.current
+        const vec = vecRef.current
 
         vec.set(driftX + mouseX, driftY + mouseY, driftZ)
         state.camera.position.lerp(vec, 0.01) // Ultra-smooth interpolation
